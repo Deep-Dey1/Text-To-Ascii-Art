@@ -4,18 +4,19 @@
 
 ## Features  
 - Convert text inputs to ASCII art. 
--  Select from different banner styles. 
--  Adjust text alignment. 
--  Save ASCII art to a file.
+- Select from different banner styles. 
+- Adjust text alignment. 
+- Apply colors to ASCII art output.
+- Save ASCII art to a file.
 
 ### Banner Styles
 `shadow`: Stylish text with a shadow effect. 
 `standard`: Standard ASCII art representation.
 
 ## How It Works
-1.  **Command-Line Arguments**: The program takes command-line arguments to specify the input text, banner style, output file (optional), and alignment (optional).
+1.  **Command-Line Arguments**: The program takes command-line arguments to specify the input text, banner style, output file (optional), alignment (optional), and color (optional).
     
-2.  **Parsing Command-Line Arguments**: It parses the command-line arguments to extract the input text, banner style, output file name (if specified), and alignment (if specified).
+2.  **Parsing Command-Line Arguments**: It parses the command-line arguments to extract the input text, banner style, output file name (if specified), alignment (if specified), and color (if specified).
     
 3.  **Reading Banner Files**: The program reads the ASCII art templates from separate text files corresponding to the chosen banner style.
     
@@ -23,17 +24,26 @@
     
 5.  **Text Alignment**: If alignment is specified, the program aligns the generated ASCII art accordingly (left, right, center, or justify).
     
-6.  **Output Handling**: It outputs the generated ASCII art to the console or saves it to a file if an output file name is specified.
+6.  **Color Application**: If a color is specified, the program applies the selected color to the ASCII art using terminal color codes.
     
-7.  **Terminal Size Detection**: The program automatically detects the terminal size to adjust the alignment if necessary.
+7.  **Output Handling**: It outputs the generated ASCII art to the console or saves it to a file if an output file name is specified.
     
-8.  **Error Handling**: It handles errors gracefully, such as missing input text, invalid banner styles, or failed file operations.
+8.  **Terminal Size Detection**: The program automatically detects the terminal size to adjust the alignment if necessary.
+    
+9.  **Error Handling**: It handles errors gracefully, such as missing input text, invalid banner styles, invalid colors, or failed file operations.
 
 ## Usage
 ```bash
 $ go run . [OPTIONS] [TEXT] [BANNER]
 ```
-Example 1:
+
+### Available Options
+- `--output=[filename]`: Save output to a file
+- `--align=[direction]`: Align text (left, right, center, justify)
+- `--color=[color]`: Colorize output (red, green, blue, yellow, cyan, magenta, white)
+
+### Examples
+Example 1 (Default):
 ```bash
 $ go run . "test" | cat -e
 ```
@@ -119,6 +129,12 @@ Result 5:
                                                                                                                                 |  __  |  / _ \ | | | |  / _ \           | |    |  _ \   / _ \ | '__|  / _ \
                                                                                                                                 | |  | | |  __/ | | | | | (_) |          | |    | | | | |  __/ | |    |  __/
                                                                                                                                 |_|  |_|  \___| |_| |_|  \___/           |_|    |_| |_|  \___| |_|     \___|
+
+Example 6 (Colorized Output):
+```bash
+$ go run . --color=red "test"
+```
+This will display the ASCII art in red color. Available colors are: red, green, blue, yellow, cyan, magenta, white
 
 
 
